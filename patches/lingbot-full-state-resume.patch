@@ -1,0 +1,41 @@
+diff --git a/lingbotvla/checkpoint/checkpointer.py b/lingbotvla/checkpoint/checkpointer.py
+index 970181d..2720c0f 100644
+--- a/lingbotvla/checkpoint/checkpointer.py
++++ b/lingbotvla/checkpoint/checkpointer.py
+@@ -434,15 +434,13 @@ class DistributedCheckpointer(CheckpointerBase):
+             )
+ 
+             optimizer_dir = os.path.join(checkpoint_dir, _OPTIMIZER_DIR)
+-            try:
+-                dcp.load(
+-                    state_dict={"state": OptimizerState(model=state["model"], optimizer=state["optimizer"])}, # 1043
+-                    storage_reader=FileSystemReader(optimizer_dir), # 1027
+-                    planner = DefaultLoadPlanner(allow_partial_load=True),
+-                    process_group=process_group,
+-                )
+-            except:
+-                logger.info_rank0(f"Skip loading Optimizer from {checkpoint_dir}")
++            dcp.load(
++                state_dict={"state": OptimizerState(model=state["model"], optimizer=state["optimizer"])},
++                storage_reader=FileSystemReader(optimizer_dir),
++                planner=DefaultLoadPlanner(allow_partial_load=False),
++                process_group=process_group,
++            )
++            logger.info_rank0(f"Restored full optimizer from {checkpoint_dir}")
+         else:
+             model_dir = os.path.join(checkpoint_dir, _MODEL_DIR)
+             dcp.load(
+diff --git a/tasks/vla/train_lingbotvla.py b/tasks/vla/train_lingbotvla.py
+index a09c541..3d130b1 100644
+--- a/tasks/vla/train_lingbotvla.py
++++ b/tasks/vla/train_lingbotvla.py
+@@ -681,8 +681,7 @@ def main():
+                 break
+             except Exception as e:
+                 last_err = e
+-                logger.info_rank0(f"Failed to load checkpoint {cp}: {repr(e)}. Trying older one...")
+-                continue
++                raise RuntimeError(f"Full-state checkpoint restore failed: {cp}") from e
+         if not loaded:
+             logger.info_rank0("Starting training from scratch. No valid checkpoint could be loaded.")
+     else:

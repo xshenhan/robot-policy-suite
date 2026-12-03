@@ -1,0 +1,21 @@
+# LingBot-VLA 2.0 on LingBot's own trainer (rps train --site). Environment: envs/setup.sh lingbot.
+# Tested on a real robot.
+policy:
+  name: lingbot
+  pretrained: ${LINGBOT_PRETRAINED}
+  horizon: 50
+  execution_horizon: 30
+  n_obs_steps: 1
+train:
+  max_steps: 60000
+  batch_size: 8
+  gradient_accumulation: 1
+  global_batch_size: 256
+  learning_rate: 5.0e-05
+  save_interval: 10000
+  log_interval: 10
+  workers: 4
+  seed: 42
+upstream:
+  lingbot:
+    config: configs/upstream/lingbot.yaml  # training recipe; the path is relative to the working directory

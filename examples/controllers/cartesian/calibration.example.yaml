@@ -1,0 +1,17 @@
+# Calibration for rps_policy.CartesianPolicy. Copy this file and replace the identity transforms
+# with measured ones. Each 4x4 transform is row-major, with the translation in meters in the last column.
+left:
+  world_to_arm_base:              # controller world frame -> the training data's left arm-base frame
+    [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+  # T_base_policy_tool = T_base_world @ T_world_controller_tool @ T_controller_tool_policy_tool
+  policy_tool_to_controller_tool: # training tool coordinates -> controller tool coordinates
+    [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+  gripper_scale: 1.0              # training gripper = controller gripper * scale + offset
+  gripper_offset: 0.0
+right:
+  world_to_arm_base:
+    [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+  policy_tool_to_controller_tool:
+    [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+  gripper_scale: 1.0
+  gripper_offset: 0.0

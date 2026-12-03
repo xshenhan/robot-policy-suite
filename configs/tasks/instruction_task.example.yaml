@@ -1,0 +1,17 @@
+task: pack_fruits
+# Default deployment prompt. Training uses the full instruction from each episode.
+prompt: Pick banana, banana, apple in this order and pack them into the bag.
+data:
+  roots: ["${RPS_DATA_ROOT}"]
+  action_schema: ee6d20_anchor
+  prompt_source: xr1
+  # source_episode_key: meta.source  # Groups ARX converter clips by their original recording.
+  fps: 30
+  cameras: [ego, wrist_left, wrist_right]
+  image_size: [224, 308]
+  native_image_size: [720, 960]
+  frame_channel: RGB
+  rectify: false  # Source videos must already be rectified with the recorded calibration.
+  client_distortion_mode: calibrated_fisheye
+  compile_arrays: true
+  min_frames: 40

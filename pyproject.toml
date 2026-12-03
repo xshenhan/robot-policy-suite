@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robot-policy-suite"
+version = "0.1.0"
+description = "Extensible robot policy training, data contracts and deployment adapters"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["numpy>=1.24", "PyYAML>=6", "scipy>=1.10", "msgpack>=1", "opencv-python-headless>=4.8", "Pillow>=10", "pyzmq>=25", "websockets>=15"]
+
+[project.optional-dependencies]
+act = ["torch>=2.2", "torchvision>=0.17", "transformers>=4.45,<5", "ipython>=8", "einops>=0.7"]
+groot-data = ["pyarrow>=14", "av>=12"]
+lerobot-data = ["pyarrow>=14", "av>=12"]
+client = ["pyzmq>=25"]
+dev = [
+    "pytest>=8", "ruff>=0.6",
+    "torch>=2.2", "torchvision>=0.17", "diffusers>=0.30,<0.36", "einops>=0.7",
+    "pyarrow>=14", "av>=12", "safetensors>=0.4",
+]
+
+[project.scripts]
+rps = "robot_policy_suite.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src", "third_party/openvla_oft", "third_party/re3sim_act"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+exclude = ["third_party", ".upstream"]
+
+[tool.ruff.lint]
+# ruff's long-standing default rules, pinned so newer ruff releases do not widen the set.
+select = ["E4", "E7", "E9", "F"]
+# Tests import after pytest.importorskip; compact one-line statements are intentional.
+ignore = ["E402", "E702", "E731"]
+
+[tool.setuptools.data-files]
+"share/robot-policy-suite/licenses" = ["NOTICE"]
+"share/robot-policy-suite/licenses/openvla_oft" = ["third_party/openvla_oft/LICENSE"]
+"share/robot-policy-suite/licenses/re3sim_act" = ["third_party/re3sim_act/LICENSE", "third_party/re3sim_act/LICENSE-DETR"]

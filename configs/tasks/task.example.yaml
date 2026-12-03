@@ -1,0 +1,14 @@
+# Task configuration: the demonstrations and how the model sees them. Copy this file and edit it.
+# docs/data.md describes the episode format and every data key; docs/concepts.md the other files.
+task: my_task  # task name; the robot client sends it with each request
+prompt: put the object into the box  # instruction passed to language-conditioned methods
+data:
+  action_schema: ee_rel  # action space the model predicts; see docs/data.md#action-spaces
+  roots: ["${DATA_ROOT}"]  # directories searched for episode JSON files
+  exclude_files: []  # episode files to leave out, for example a held-out set
+  exclude_dates: []  # leave out episodes under a directory with one of these names (for example a date)
+  fps: 30  # recording frame rate in Hz
+  cameras: [ego, wrist_left, wrist_right]  # camera names in the episodes, in the model's order
+  image_size: [224, 224]  # model input size as [height, width]; frames are resized to it
+  frame_channel: RGB
+  rectify: false  # Expects pinhole videos; rectify fisheye recordings during conversion.

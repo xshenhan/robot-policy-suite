@@ -1,0 +1,13 @@
+Robot Policy Suite
+Copyright 2026 Xiaoshen Han
+
+Original integration code is licensed under Apache-2.0.
+
+Vendored OpenVLA-OFT modules are MIT licensed. Their full license is in
+third_party/openvla_oft/LICENSE.
+
+Vendored Re3Sim ACT modules are MIT licensed (ACT, copyright Tony Z. Zhao), with
+DETR parts under Apache-2.0. Their licenses are in third_party/re3sim_act/.
+
+See third_party/sources.json for source revisions and local modifications. Model
+weights and external training and inference environments are not bundled.

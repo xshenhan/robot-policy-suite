@@ -1,0 +1,16 @@
+# A task in one of the RPS action spaces (ee_rel), reading converter output under RPS_TEST_DATA.
+task: demo
+prompt: pick up the object
+data:
+  action_schema: ee_rel
+  roots: ["${RPS_TEST_DATA}/data"]
+  exclude_files: ["${RPS_TEST_DATA}/holdout.txt"]
+  fps: 30
+  cameras: [ego, wrist_left, wrist_right]
+  image_size: [224, 224]
+  native_image_size: [720, 960]
+  frame_channel: RGB
+  rectify: false
+  client_distortion_mode: calibrated_fisheye
+  compile_arrays: true
+  min_frames: 1

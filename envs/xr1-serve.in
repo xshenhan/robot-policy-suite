@@ -1,0 +1,18 @@
+# XR1 serving only (rps serve): the packages on XR1's inference import path, at the versions of
+# xr1.txt. Compiled into xr1-serve.txt with:
+#   uv pip compile pyproject.toml envs/xr1-serve.in -c envs/xr1.txt -o envs/xr1-serve.txt --python-version 3.12 --python-platform x86_64-unknown-linux-gnu \
+#     --no-emit-package opencv-python
+# opencv-python (mmengine) is left out: it needs libGL, and opencv-python-headless provides cv2.
+# flash-attn is installed separately (setup.sh) without dependencies, so its einops is listed here.
+# Train with the full xr1 environment.
+torch
+torchvision
+transformers
+liger-kernel
+lightning
+mmengine
+decord
+tqdm
+einops
+pyzmq==27.1.0
+websockets==15.0.1

@@ -1,0 +1,23 @@
+# OpenVLA-OFT with XR1's 30-step horizon, for xr1_arms_delta14 tasks.
+policy:
+  name: openvla
+  pretrained: /models/openvla-7b
+  horizon: 30
+  execution_horizon: 30
+  n_obs_steps: 1
+  lora_rank: 32
+  lora_dropout: 0.0
+  gradient_checkpointing: true
+train:
+  max_steps: 10000
+  batch_size: 4
+  gradient_accumulation: 1
+  global_batch_size: 128
+  learning_rate: 0.0005
+  weight_decay: 0.0
+  warmup_steps: 500
+  max_grad_norm: 1.0
+  save_interval: 2000
+  log_interval: 20
+  workers: 0
+  seed: 42

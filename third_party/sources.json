@@ -1,0 +1,104 @@
+{
+  "vendored": {
+    "openvla_oft": {
+      "url": "https://github.com/moojink/openvla-oft",
+      "commit": "e4287e94541f459edc4feabc4e181f537cd569a8",
+      "license": "MIT",
+      "path": "third_party/openvla_oft",
+      "files": [
+        "prismatic/extern/hf/modeling_prismatic.py",
+        "prismatic/extern/hf/configuration_prismatic.py",
+        "prismatic/extern/hf/processing_prismatic.py",
+        "prismatic/models/action_heads.py",
+        "prismatic/models/projectors.py",
+        "prismatic/training/train_utils.py"
+      ],
+      "note": "HF model, L1 head and proprio projector unchanged. Empty package initializers avoid importing unused RLDS/TensorFlow. Explicit constants supplied in vla/constants.py."
+    },
+    "re3sim_act": {
+      "url": "https://github.com/InternRobotics/Re3Sim",
+      "commit": "681da6f5d842f0de6c573a077926fe3722924708",
+      "license": "MIT (ACT), Apache-2.0 (DETR)",
+      "path": "third_party/re3sim_act",
+      "files": [
+        "policies/act_plus_plus/detr/models/__init__.py",
+        "policies/act_plus_plus/detr/models/backbone.py",
+        "policies/act_plus_plus/detr/models/detr_vae.py",
+        "policies/act_plus_plus/detr/models/position_encoding.py",
+        "policies/act_plus_plus/detr/models/transformer.py",
+        "policies/act_plus_plus/detr/util/__init__.py",
+        "policies/act_plus_plus/detr/util/misc.py"
+      ],
+      "note": "Conditioned DINOv2 ACT as package re3sim_act. Unchanged except package-relative imports and re3sim_act/dist.py in place of torch_utils.distributed. RPS adapts language calls, patch layout, positional batch expansion, dimensions and masked loss in methods/act/model.py."
+    }
+  },
+  "upstream": {
+    "openpi": {
+      "url": "https://github.com/Physical-Intelligence/openpi",
+      "commit": "215abfb217dbac7d5f1273282331b9b1866c0479",
+      "license": "Apache-2.0",
+      "env": "openpi",
+      "note": "Official JAX and PyTorch trainers. RPS adds robot transforms, per-episode instructions and episode-safe normalization in methods/pi."
+    },
+    "groot": {
+      "url": "https://github.com/NVIDIA/Isaac-GR00T",
+      "commit": "944fe70c4fd54e3fcb80a7d7258a328f9c061176",
+      "license": "Apache-2.0",
+      "env": "groot",
+      "base_model": "nvidia/GR00T-N1.7-3B",
+      "note": "Official trainer and saved inference processor. RPS exports LeRobot v2 and adapts the robot protocol."
+    },
+    "wall": {
+      "url": "https://github.com/X-Square-Robot/wall-x",
+      "commit": "ce2a1ae31d9ee1028b97ca40e3f66034cf8c0e5f",
+      "license": "Apache-2.0",
+      "env": "wall",
+      "base_model": "X-Square-Robot/wall-oss-0.5",
+      "note": "Official trainer. For ee6d20_anchor, RPS exports absolute poses with row-major rotation-6D and WALL's loader computes relative actions. See docs/upstream-trainers.md for the six joint and end-effector spaces."
+    },
+    "lingbot": {
+      "url": "https://github.com/Robbyant/lingbot-vla-v2",
+      "commit": "be969b8fd117fb70550c5d4bf4bc328211b5b1b6",
+      "license": "Apache-2.0",
+      "env": "lingbot",
+      "base_model": "robbyant/lingbot-vla-v2-6b",
+      "patches": [
+        "patches/lingbot-full-state-resume.patch"
+      ],
+      "note": "Official trainer and depth/video teachers. RPS exports absolute end-effector poses with xyzw quaternions and separate grippers. The patch makes optimizer loading strict and fails a resume instead of starting over."
+    },
+    "xr1": {
+      "url": "https://github.com/XiaomiRobotics/Xiaomi-Robotics-1",
+      "commit": "0dd7aef8dc87296246aae812a1f59ccb708e5546",
+      "license": "Apache-2.0",
+      "env": "xr1",
+      "subdir": "xr1",
+      "base_model": "XiaomiRobotics/Xiaomi-Robotics-1-5B",
+      "note": "Official post-training code and model. rps train runs tools/train.py through methods.xr1.upstream_entry, which adds checkpoint commit markers and logs metrics to a CSV file instead of Weights & Biases. rps prepare writes XR1 data configs that select RPS's data modules (methods.xr1.datamodule, subclasses of XR1's JsonDataset and BaseDataModule) for statistics files, excluded loss dimensions and frame counts; rps serve loads the checkpoints with methods.xr1.runtime."
+    },
+    "transformers_oft": {
+      "url": "https://github.com/moojink/transformers-openvla-oft",
+      "commit": "bc339d9ad707454c0c115970db43c260067c61ab",
+      "env": "openvla",
+      "note": "Installed from envs/openvla.txt."
+    },
+    "lerobot": {
+      "url": "https://github.com/huggingface/lerobot",
+      "version": "0.4.3",
+      "env": "lerobot",
+      "note": "π0, π0.5 and SmolVLA model classes, losses and processors for the RPS training loop and serving."
+    }
+  },
+  "weights": {
+    "openvla_initialization": {
+      "repo_id": "openvla/openvla-7b",
+      "revision": "47a0ec7fc4ec123775a391911046cf33cf9ed83f",
+      "note": "Official OpenVLA 7B initialization; downloaded separately."
+    }
+  },
+  "not_public": {
+    "pi05_legacy": {
+      "note": "Historical π0.5 bundles produced by an earlier SFT trainer."
+    }
+  }
+}

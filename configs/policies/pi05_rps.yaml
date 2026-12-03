@@ -1,0 +1,27 @@
+# π0.5 (LeRobot model) fine-tuned by the RPS training loop. Environment: envs/setup.sh lerobot. Tested on a real robot.
+policy:
+  name: pi05
+  engine: rps
+  pretrained: ${PI05_BASE}            # LeRobot pi05_base: config.json, model.safetensors, policy_preprocessor.json
+  tokenizer: ${PALIGEMMA_TOKENIZER}  # paligemma-3b-pt-224 tokenizer files
+  horizon: 30
+  execution_horizon: 30
+  n_obs_steps: 1
+  config:                            # LeRobot model overrides. See docs/lerobot.md for fields RPS sets.
+    dtype: bfloat16
+    freeze_vision_encoder: false
+    train_expert_only: false
+train:
+  max_steps: 30000
+  batch_size: 8
+  gradient_accumulation: 4
+  global_batch_size: 256  # 8 GPUs x 8 per GPU x 4 accumulation steps; adjust to the allocation.
+  learning_rate: 0.0001
+  weight_decay: 1.0e-10
+  warmup_steps: 1000
+  cosine_min_ratio: 0.025
+  max_grad_norm: 1.0
+  save_interval: 2000
+  log_interval: 20
+  workers: 4
+  seed: 42

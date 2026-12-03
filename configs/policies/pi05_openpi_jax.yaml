@@ -1,0 +1,26 @@
+# π0.5 on the official OpenPI JAX trainer (rps train --site). Environment: envs/setup.sh openpi.
+# Tested on a real robot.
+policy:
+  name: pi05
+  engine: openpi_jax
+  # Official OpenPI JAX base checkpoint directory containing params/ (e.g. pi05_base).
+  pretrained: ${PI05_JAX_BASE}
+  horizon: 50
+  execution_horizon: 30
+  n_obs_steps: 1
+train:
+  max_steps: 30000
+  batch_size: 32
+  gradient_accumulation: 1
+  global_batch_size: 256
+  learning_rate: 2.5e-05
+  min_learning_rate: 2.5e-06
+  weight_decay: 1.0e-10
+  warmup_steps: 1000
+  max_grad_norm: 1.0
+  ema_decay: 0.99
+  fsdp_devices: 8
+  save_interval: 5000
+  log_interval: 20
+  workers: 32
+  seed: 42

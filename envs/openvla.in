@@ -1,0 +1,15 @@
+# OpenVLA-OFT (RPS training loop) with its pinned Transformers fork. Compiled with pyproject.toml into openvla.txt.
+torch==2.2.0
+torchvision==0.17.0
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+transformers @ git+https://github.com/moojink/transformers-openvla-oft.git@bc339d9ad707454c0c115970db43c260067c61ab
+peft==0.11.1
+timm==0.9.10
+diffusers==0.30.3
+tokenizers==0.19.1
+sentencepiece==0.2.0
+accelerate==0.33.0
+safetensors>=0.4.3
+pyzmq==27.1.0
+websockets==15.0.1

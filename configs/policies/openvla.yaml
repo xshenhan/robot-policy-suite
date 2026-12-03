@@ -1,0 +1,27 @@
+# OpenVLA-OFT (LoRA + L1 action head) on the RPS training loop. Environment: envs/setup.sh openvla.
+# Tested on a real robot.
+policy:
+  name: openvla  # OpenVLA-OFT: LoRA with a parallel continuous-action L1 head
+  pretrained: ${OPENVLA_PRETRAINED}
+  horizon: 30
+  execution_horizon: 30
+  n_obs_steps: 1
+  lora_rank: 32
+  lora_dropout: 0.0
+  gradient_checkpointing: true
+train:
+  max_steps: 10000
+  batch_size: 1
+  gradient_accumulation: 32
+  global_batch_size: 32  # single-GPU example: 1 GPU x 1 per GPU x 32 accumulation steps
+  learning_rate: 0.0005
+  weight_decay: 0.0
+  warmup_steps: 500
+  max_grad_norm: 1.0
+  save_interval: 2000
+  log_interval: 20
+  workers: 0
+  seed: 42
+data:
+  # Matches OpenVLA's pretrained normalization and clips the state to the training range.
+  normalization: q01_q99

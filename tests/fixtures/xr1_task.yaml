@@ -1,0 +1,15 @@
+# The same task trained in XR1's arm action space (xr1_arms_delta14).
+task: demo
+prompt: pack the object
+data:
+  action_schema: xr1_arms_delta14
+  roots: [/data/demo]
+  fps: 30
+  cameras: [ego, wrist_left, wrist_right]
+  image_size: [224, 224]
+  native_image_size: [480, 640]
+  frame_channel: RGB
+  client_distortion_mode: none
+  rectify: false
+  compile_arrays: true
+  min_frames: 1

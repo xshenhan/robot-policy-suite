@@ -1,0 +1,5 @@
+# π0, π0.5 and SmolVLA (LeRobot models) on the RPS training loop (policy.engine: rps).
+# Compiled with pyproject.toml into lerobot.txt.
+lerobot[smolvla]==0.4.3
+pyzmq==27.1.0
+websockets==15.0.1

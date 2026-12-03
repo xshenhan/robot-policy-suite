@@ -1,0 +1,20 @@
+# XR1: xr1/assets/requirements.txt of the XR1 repository at 0dd7aef8dc87296246aae812a1f59ccb708e5546.
+# Compiled with pyproject.toml into xr1.txt; flash-attn is installed separately (setup.sh).
+torch==2.8.0
+torchvision==0.23.0
+lightning==2.5.3
+deepspeed==0.18.9
+transformers==4.57.1
+accelerate==1.11.0
+safetensors==0.6.2
+liger-kernel==0.6.5
+numpy==2.1.3
+Pillow==11.3.0
+decord==0.6.0
+mmengine==0.10.7
+omegaconf==2.3.0
+hydra-core==1.3.2
+wandb==0.23.1
+tensorboard==2.20.0
+pyzmq==27.1.0
+websockets==15.0.1

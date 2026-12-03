@@ -1,0 +1,25 @@
+# WALL-OSS-0.5 on WALL's own trainer (rps train --site). Environment: envs/setup.sh wall.
+# Tested on a real robot.
+policy:
+  name: wall
+  pretrained: ${WALL_PRETRAINED}/model.safetensors
+  horizon: 32
+  execution_horizon: 30
+  n_obs_steps: 1
+train:
+  max_steps: 200000
+  batch_size: 4
+  gradient_accumulation: 1
+  global_batch_size: 128
+  learning_rate: 5.0e-05
+  weight_decay: 1.0e-08
+  warmup_steps: 1000
+  save_interval: 10000
+  keep_checkpoint_every: 10000  # always keep checkpoints at multiples of this step
+  keep_last_checkpoints: 3      # of the remaining checkpoints, keep the newest 3 (null keeps all)
+  log_interval: 10
+  workers: 4
+  seed: 42
+upstream:
+  wall:
+    config: configs/upstream/wall.yaml  # training recipe; the path is relative to the working directory

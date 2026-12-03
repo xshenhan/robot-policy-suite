@@ -1,0 +1,12 @@
+# An end-effector task (ee6d20_anchor) with three cameras, for tests that only load configuration.
+task: demo
+prompt: pack the object
+data:
+  action_schema: ee6d20_anchor
+  roots: [/data/demo]
+  fps: 30
+  cameras: [ego, wrist_left, wrist_right]
+  image_size: [224, 224]
+  native_image_size: [480, 640]
+  frame_channel: RGB
+  rectify: false

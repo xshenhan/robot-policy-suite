@@ -1,0 +1,23 @@
+# GR00T N1.7 on GR00T's own trainer (rps train --site). Environment: envs/setup.sh groot. Tested on a real robot.
+policy:
+  name: groot
+  pretrained: nvidia/GR00T-N1.7-3B
+  horizon: 40
+  execution_horizon: 30
+  n_obs_steps: 1
+train:
+  max_steps: 10000
+  batch_size: 12
+  gradient_accumulation: 1
+  global_batch_size: 384  # Must equal nodes x gpus_per_node x batch_size x gradient_accumulation.
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  warmup_steps: 500
+  max_grad_norm: 1.0
+  save_interval: 2000
+  log_interval: 10
+  workers: 4
+  seed: 42
+upstream:
+  groot:
+    save_total_limit: 5

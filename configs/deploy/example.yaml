@@ -1,0 +1,17 @@
+# ZMQ deployment profile for `rps serve --config` with the controller SDK.
+# Copy this file to configs/deploy/local/, then set CHECKPOINT_ROOT or edit the checkpoint path.
+server:
+  transport: zmq
+  host: 0.0.0.0
+  port: 7009
+  device: cuda:0
+  # record_dir: recordings  # directory for the frames and steps the model receives
+  # client_tool_rotation: [[1, 0, 0], [0, 1, 0], [0, 0, 1]]  # only when the robot's tool frame differs from the training data's
+  # max_joint_step: 0.5     # rad; joint-space plans that move an arm joint further in one step are rejected
+models:
+  pi05:
+    checkpoint: ${CHECKPOINT_ROOT}/pi05/checkpoints/rps/train/29999  # An existing numbered checkpoint (step_030000 for pi05_rps).
+    experiment_dir: ${CHECKPOINT_ROOT}/pi05   # needed when experiment.json is not in or above the checkpoint directory
+  # openvla:
+  #   checkpoint: ${CHECKPOINT_ROOT}/openvla/step_010000
+  #   pretrained: ${OPENVLA_PRETRAINED}

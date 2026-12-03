@@ -1,0 +1,11 @@
+# XR1 on its own trainer (rps train --site). Environment: envs/setup.sh xr1. Tested on a real robot.
+policy:
+  name: xr1
+  pretrained: ${XR1_PRETRAINED}
+train:
+  max_steps: 10000
+  batch_size: 12
+  gradient_accumulation: 1
+  global_batch_size: 384
+  learning_rate: 0.00001
+  save_interval: 2000

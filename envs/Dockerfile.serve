@@ -1,0 +1,51 @@
+# Serving image containing only what `rps serve` needs at run time. Build from the repository root:
+#
+#   docker build -f envs/Dockerfile.serve -t rps-xr1-serve .
+#
+# To install the flash-attn wheel from a local directory instead of its GitHub release, add
+#   --build-context wheels=DIR --build-arg RPS_FLASH_ATTN_BASE=/wheels
+#
+# ENV is a serving environment of envs/setup.sh (default xr1-serve, XR1's serving-only lock).
+# The build stage runs setup.sh; the final stage keeps the Python, the environment, RPS and the
+# upstream checkout on a CUDA base image without the toolkit: PyTorch wheels ship their own CUDA
+# libraries and the container runtime mounts the driver.
+# Empty unless the build passes --build-context wheels=DIR.
+FROM scratch AS wheels
+
+FROM nvidia/cuda:12.8.1-base-ubuntu22.04 AS build
+
+ARG ENV=xr1-serve
+# Optional: where to fetch the flash-attn wheel instead of its GitHub release (see envs/setup.sh);
+# /wheels is the wheels build context.
+ARG RPS_FLASH_ATTN_BASE=
+
+# python3 runs envs/checkout.py; git fetches the pinned upstream checkout.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates git python3 \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=ghcr.io/astral-sh/uv:0.8.22 /uv /usr/local/bin/
+ENV UV_LINK_MODE=copy UV_PYTHON_INSTALL_DIR=/opt/python
+
+WORKDIR /opt/robot-policy-suite
+COPY pyproject.toml LICENSE NOTICE ./
+COPY src/ ./src/
+COPY third_party/ ./third_party/
+COPY patches/ ./patches/
+COPY envs/ ./envs/
+COPY configs/ ./configs/
+RUN --mount=type=bind,from=wheels,target=/wheels \
+    RPS_FLASH_ATTN_BASE="${RPS_FLASH_ATTN_BASE:-}" bash envs/setup.sh "$ENV" /opt/rps
+
+FROM nvidia/cuda:12.8.1-base-ubuntu22.04
+
+# torch.compile (enabled by default in rps serve) uses Triton, which builds small C launchers at run time.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends gcc libc6-dev \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=build /opt/python /opt/python
+COPY --from=build /opt/rps /opt/rps
+COPY --from=build /opt/robot-policy-suite /opt/robot-policy-suite
+
+ENV PATH=/opt/rps/venv/bin:$PATH PYTHONDONTWRITEBYTECODE=1
+WORKDIR /workspace
+CMD ["rps", "serve", "--help"]

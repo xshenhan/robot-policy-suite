@@ -1,0 +1,24 @@
+# Copy this file to configs/sites/local/ and set the training allocation.
+# For upstream trainers, set the checkout and interpreter printed by bash envs/setup.sh <env> DIR.
+training:
+  nodes: 1
+  gpus_per_node: 8  # nodes x gpus_per_node x train.batch_size x train.gradient_accumulation = train.global_batch_size
+backends:
+  groot:
+    repo: ${RPS_ENVS}/groot/src/groot
+    python: ${RPS_ENVS}/groot/venv/bin/python
+  wall:
+    repo: ${RPS_ENVS}/wall/src/wall
+    python: ${RPS_ENVS}/wall/venv/bin/python
+  lingbot:
+    repo: ${RPS_ENVS}/lingbot/src/lingbot
+    python: ${RPS_ENVS}/lingbot/venv/bin/python
+  pi0:
+    repo: ${RPS_ENVS}/openpi/src/openpi
+    python: ${RPS_ENVS}/openpi/venv/bin/python
+  pi05:
+    repo: ${RPS_ENVS}/openpi/src/openpi
+    python: ${RPS_ENVS}/openpi/venv/bin/python
+  xr1:
+    repo: ${RPS_ENVS}/xr1/src/xr1/xr1
+    python: ${RPS_ENVS}/xr1/venv/bin/python

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clip Browser</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script>
+    // Apply the saved theme before the first paint to avoid a flash of the wrong colors.
+    try {
+      const theme = localStorage.getItem('clip-browser:theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch (error) { /* Storage may be unavailable. */ }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="All clips">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="3" y="7" width="26" height="18" rx="4"></rect>
+        <path d="M13 12.5v7l6-3.5z"></path>
+      </svg>
+      <span class="brand-text">
+        <strong>Clip Browser</strong>
+        <span id="dataset-title" class="brand-sub">Loading…</span>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <span id="index-status" class="status-text" aria-live="polite"></span>
+      <button id="rescan" class="icon-button" type="button" title="Rescan the data folder" aria-label="Rescan the data folder">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"></path></svg>
+      </button>
+      <button id="theme" class="icon-button" type="button" title="Theme: auto" aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 4a8 8 0 0 1 0 16z" class="fill"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="overview" class="overview" hidden>
+      <div id="tiles" class="tiles"></div>
+
+      <div class="toolbar" role="search">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input id="search" type="search" placeholder="Search clip, session, collector" autocomplete="off" spellcheck="false">
+        </label>
+        <div id="label-filter" class="segmented" role="group" aria-label="Label"></div>
+        <div id="training-filter" class="segmented" role="group" aria-label="Training use"></div>
+        <select id="quality-filter" aria-label="Quality"></select>
+        <select id="sort" aria-label="Sort">
+          <option value="time">Recording order</option>
+          <option value="duration-desc">Longest first</option>
+          <option value="duration-asc">Shortest first</option>
+          <option value="motion-desc">Most arm motion</option>
+          <option value="motion-asc">Least arm motion</option>
+        </select>
+        <div id="view-switch" class="segmented view-switch" role="group" aria-label="View">
+          <button type="button" data-view="grid">Grid</button>
+          <button type="button" data-view="sessions">Sessions</button>
+          <button type="button" data-view="table">Table</button>
+        </div>
+      </div>
+
+      <div class="result-line">
+        <span id="result-count"></span>
+        <span class="legend" aria-hidden="true">
+          <span><i class="swatch policy"></i>Policy rollout</span>
+          <span><i class="swatch teleop"></i>Human teleop</span>
+          <span><i class="swatch unlabeled"></i>Unlabeled</span>
+          <span><i class="swatch kept"></i>Kept for training</span>
+        </span>
+      </div>
+
+      <div id="view-grid" class="clip-grid"></div>
+      <div id="view-sessions" class="sessions" hidden></div>
+      <div id="view-table" class="table-wrap" hidden></div>
+      <div id="empty" class="empty" hidden></div>
+      <div id="grid-sentinel" class="sentinel"></div>
+    </section>
+
+    <section id="detail" class="detail" hidden></section>
+  </main>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
